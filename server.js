@@ -96,7 +96,16 @@ const server = http.createServer((req, res) => {
             return sendJson(res, 400, { message: "Missing title text" });
           }
           if (n === 4) {
-            return sendJson(res, 200, { message: "/api/painting/title/text" });
+            // /api/painting/title/text
+            // Send painting with title text
+            const text = decodeURIComponent(parts[3]).toLowerCase();
+            const titlePaintings = paintings.filter((painting) =>
+              painting.title.toLowerCase().includes(text),
+            );
+            if (titlePaintings.length === 0) {
+              return sendJson(res, 404, { message: "No paintings found" });
+            }
+            return sendJson(res, 200, titlePaintings);
           }
         }
         if (n === 3) {
