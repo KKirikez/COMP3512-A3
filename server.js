@@ -4,9 +4,9 @@ const artists = require("./data/artists.json");
 const galleries = require("./data/galleries.json");
 const paintings = require("./data/paintings-nested.json");
 
-console.log(artists);
-console.log(galleries);
-console.log(paintings);
+// console.log(artists);
+// console.log(galleries);
+// console.log(paintings);
 
 const port = 8080;
 
@@ -76,7 +76,7 @@ const server = http.createServer((req, res) => {
 
       if (resource === "paintings") {
         if (n === 2) {
-          return sendJson(res, 200, { message: "/api/paintings" });
+          return sendJson(res, 200, { message: paintings });
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
