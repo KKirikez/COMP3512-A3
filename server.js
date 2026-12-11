@@ -18,43 +18,86 @@ const server = http.createServer((req, res) => {
 
     if (base === "api") {
       if (resource === "painting") {
-        if (a === "gallery" && n === 4) {
-          return sendJson(res, 200, { message: "/api/painting/gallery/id" });
+        if (n === 2) {
+          return sendJson(res, 400, { message: "Missing painting id" });
         }
-        if (a === "artist" && n === 4) {
-          return sendJson(res, 200, { message: "/api/painting/artist/id" });
+        if (argument === "gallery") {
+          if (n === 3) {
+            return sendJson(res, 400, { message: "Missing gallery id" });
+          }
+          if (n === 4) {
+            return sendJson(res, 200, { message: "/api/painting/gallery/id" });
+          }
         }
-        if (a === "year" && n === 5) {
-          return sendJson(res, 200, { message: "/api/painting/year/min/max" });
+        if (argument === "artist") {
+          if (n === 3) {
+            return sendJson(res, 400, { message: "Missing artist id" });
+          }
+          if (n === 4) {
+            return sendJson(res, 200, { message: "/api/painting/artist/id" });
+          }
         }
-        if (a === "title" && n === 4) {
-          return sendJson(res, 200, { message: "/api/painting/title/text" });
+        if (argument === "year") {
+          if (n < 5) {
+            return sendJson(res, 400, {
+              message: "Missing min and/or max year",
+            });
+          }
+          if (isNaN(parts[3]) || isNaN(parts[4])) {
+            return sendJson(res, 400, { message: "Years must be numbers" });
+          }
+          if (n === 5) {
+            return sendJson(res, 200, {
+              message: "/api/painting/year/min/max",
+            });
+          }
+        }
+        if (argument === "title") {
+          if (n === 3) {
+            return sendJson(res, 400, { message: "Missing title text" });
+          }
+          if (n === 4) {
+            return sendJson(res, 200, { message: "/api/painting/title/text" });
+          }
         }
         if (n === 3) {
           return sendJson(res, 200, { message: "/api/painting/id" });
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
+
       if (resource === "paintings") {
-        if (resource === "paintings" && n === 2) {
+        if (n === 2) {
           return sendJson(res, 200, { message: "/api/paintings" });
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
+
       if (resource === "artists") {
         if (n === 2) {
           return sendJson(res, 200, { message: "/api/artists" });
         }
-        if (a === "year" && n === 6) {
-          return sendJson(res, 200, {
-            message: "/api/artists/year/min/max/country",
-          });
+        if (argument === "year") {
+          if (n < 6) {
+            return sendJson(res, 400, {
+              message: "Missing min, max and/or country",
+            });
+          }
+          if (isNaN(parts[3]) || isNaN(parts[4])) {
+            return sendJson(res, 400, { message: "Years must be numbers" });
+          }
+          if (n === 6) {
+            return sendJson(res, 200, {
+              message: "/api/artists/year/min/max/country",
+            });
+          }
         }
         if (n === 3) {
           return sendJson(res, 200, { message: "/api/artists/country" });
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
+
       if (resource === "galleries") {
         if (n === 2) {
           return sendJson(res, 200, { message: "/api/galleries" });
@@ -64,18 +107,18 @@ const server = http.createServer((req, res) => {
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
-      if (pathname === "/api") {
+
+      if (n === 1) {
         // Some of the API's I have worked on returned documentation when the base route was sent, I think that would be cool here
         return sendJson(res, 200, {
           message: "Base API (documentation later)",
         });
-      } else {
-        return sendJson(res, 404, { message: "API Route Not Found" });
       }
     }
+
     return sendJson(res, 404, { message: "API Route Not Found" });
   } catch {
-    return sendJson(res, 403, { message: "API Route Not Allowed" });
+    return sendJson(res, 500, { message: "Internal Server Error" });
   }
 });
 
