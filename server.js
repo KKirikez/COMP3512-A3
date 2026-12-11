@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
     const n = parts.length;
 
     if (base === "api") {
-      if (resource === "paintings") {
+      if (resource === "painting") {
         if (a === "gallery" && n === 4) {
           return sendJson(res, 200, { message: "/api/painting/gallery/id" });
         }
@@ -35,8 +35,11 @@ const server = http.createServer((req, res) => {
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
-      if (resource === "painting") {
-        return sendJson(res, 200, { message: "Painting" });
+      if (resource === "paintings") {
+        if (resource === "paintings" && n === 2) {
+          return sendJson(res, 200, { message: "/api/paintings" });
+        }
+        return sendJson(res, 404, { message: "API Route Not Found" });
       }
       if (resource === "artists") {
         return sendJson(res, 200, { message: "artists" });
