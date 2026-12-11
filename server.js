@@ -11,8 +11,14 @@ const server = http.createServer((req, res) => {
   console.log(`API From ${req.url}`);
 
   if (req.url.startsWith("/api")) {
-    if (req.url.startsWith("/sub", 4)) {
-      return sendJson(res, 200, { message: "API SubRoute" });
+    if (req.url.startsWith("/paintings", 4)) {
+      return sendJson(res, 200, { message: "paintings" });
+    }
+    if (req.url.startsWith("/painting", 4)) {
+      // Single painting
+      if (req.url.startsWith("/gallary", 14)) {
+      }
+      return sendJson(res, 200, { message: "painting" });
     }
     return sendJson(res, 200, { message: "API Route" });
   }
