@@ -153,7 +153,16 @@ const server = http.createServer((req, res) => {
           }
         }
         if (n === 3) {
-          return sendJson(res, 200, { message: "/api/artists/country" });
+          // /api/artists/country
+          // Returns all artists for a country
+          const text = decodeURIComponent(argument).toLowerCase();
+          const artistCountries = artists.filter(
+            (artist) => artist.Nationality?.toLowerCase() === text,
+          );
+          if (artistCountries.length === 0) {
+            return sendJson(res, 404, { message: "No artists found" });
+          }
+          return sendJson(res, 200, artistCountries);
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
