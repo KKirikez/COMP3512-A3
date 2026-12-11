@@ -32,4 +32,34 @@ Created by Konstantin Kirikeza
 | `/api/galleries`                       | Returns all galleries                                                                       | `/api/galleries`                          |
 | `/api/galleries/:country`              | Returns all galleries in the given country (case insensitive)                               | `/api/galleries/canada`                   |
 
+## Test Links
+
+### Paintings
+
+- [All paintings](https://a3.kkirikez.ca/api/paintings)
+- [Painting by id](https://a3.kkirikez.ca/api/painting/441)
+- [Paintings by gallery](https://a3.kkirikez.ca/api/painting/gallery/3)
+- [Paintings by artist](https://a3.kkirikez.ca/api/painting/artist/129)
+- [Paintings by year range](https://a3.kkirikez.ca/api/painting/year/1850/1900)
+- [Paintings by title](https://a3.kkirikez.ca/api/painting/title/water)
+
+### Artists
+
+- [All artists](https://a3.kkirikez.ca/api/artists)
+- [Artists by country](https://a3.kkirikez.ca/api/artists/netherlands)
+- [Artists by year range and country](https://a3.kkirikez.ca/api/artists/year/1800/1950/netherlands)
+
+### Galleries
+
+- [All galleries](https://a3.kkirikez.ca/api/galleries)
+- [Galleries by country](https://a3.kkirikez.ca/api/galleries/canada)
+
+### Error Cases
+
+- [Unknown route (404)](https://a3.kkirikez.ca/api/nothing)
+- [Missing painting id (400)](https://a3.kkirikez.ca/api/painting)
+- [Painting not found (404)](https://a3.kkirikez.ca/api/painting/999999)
+- [Non-numeric years (400)](https://a3.kkirikez.ca/api/painting/year/abc/def)
+- [Missing country (400)](https://a3.kkirikez.ca/api/artists/year/1800/1950)
+
 ReadMe created with [readme.so](https://readme.so/)
