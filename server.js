@@ -147,9 +147,19 @@ const server = http.createServer((req, res) => {
             return sendJson(res, 400, { message: "Years must be numbers" });
           }
           if (n === 6) {
-            return sendJson(res, 200, {
-              message: "/api/artists/year/min/max/country",
-            });
+            // /api/artists/year/min/max/country
+            // Returns artists from a country whose years are between min and max
+            const country = decodeURIComponent(parts[5]).toLowerCase();
+            const artistYears = artists.filter(
+              (artist) =>
+                artist.Nationality?.toLowerCase() === country &&
+                Number(artist.YearOfBirth) >= Number(parts[3]) &&
+                Number(artist.YearOfDeath) <= Number(parts[4]),
+            );
+            if (artistYears.length === 0) {
+              return sendJson(res, 404, { message: "No artists found" });
+            }
+            return sendJson(res, 200, artistYears);
           }
         }
         if (n === 3) {
