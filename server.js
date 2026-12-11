@@ -73,6 +73,19 @@ const server = http.createServer((req, res) => {
             return sendJson(res, 400, { message: "Years must be numbers" });
           }
           if (n === 5) {
+            // /api/painting/year/min/max
+            // Send painting with max and min year
+            const yearOfWorkPaintings = paintings.filter(
+              (painting) =>
+                painting.yearOfWork > Number(parts[3]) &&
+                painting.yearOfWork < Number(parts[4]),
+            );
+            if (yearOfWorkPaintings.length > 0) {
+              return sendJson(res, 200, yearOfWorkPaintings);
+            } else {
+              return sendJson(res, 400, { message: "No matching paintings" });
+            }
+
             return sendJson(res, 200, {
               message: "/api/painting/year/min/max",
             });
