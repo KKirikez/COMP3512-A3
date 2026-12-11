@@ -34,7 +34,12 @@ const server = http.createServer((req, res) => {
             return sendJson(res, 400, { message: "Missing gallery id" });
           }
           if (n === 4) {
-            return sendJson(res, 200, { message: "/api/painting/gallery/id" });
+            // /api/painting/gallery/id
+            // Send painting from gallery ID
+            const galleryPaintings = paintings.filter(
+              (painting) => painting.gallery.galleryID === Number(parts[3]),
+            );
+            return sendJson(res, 200, galleryPaintings);
           }
         }
         if (argument === "artist") {
@@ -69,6 +74,7 @@ const server = http.createServer((req, res) => {
           }
         }
         if (n === 3) {
+          // /api/painting/441
           // Send painting with ID
           const painting = paintings.find(
             (painting) => painting.paintingID === Number(argument),
