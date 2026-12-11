@@ -77,8 +77,8 @@ const server = http.createServer((req, res) => {
             // Send painting with max and min year
             const yearOfWorkPaintings = paintings.filter(
               (painting) =>
-                painting.yearOfWork > Number(parts[3]) &&
-                painting.yearOfWork < Number(parts[4]),
+                painting.yearOfWork >= Number(parts[3]) &&
+                painting.yearOfWork <= Number(parts[4]),
             );
             if (yearOfWorkPaintings.length > 0) {
               return sendJson(res, 200, yearOfWorkPaintings);
