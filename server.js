@@ -131,7 +131,7 @@ const server = http.createServer((req, res) => {
 
       if (resource === "artists") {
         if (n === 2) {
-          return sendJson(res, 200, { message: "/api/artists" });
+          return sendJson(res, 200, { message: artists });
         }
         if (argument === "year") {
           if (n < 6) {
