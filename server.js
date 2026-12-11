@@ -42,10 +42,27 @@ const server = http.createServer((req, res) => {
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
       if (resource === "artists") {
-        return sendJson(res, 200, { message: "artists" });
+        if (n === 2) {
+          return sendJson(res, 200, { message: "/api/artists" });
+        }
+        if (a === "year" && n === 6) {
+          return sendJson(res, 200, {
+            message: "/api/artists/year/min/max/country",
+          });
+        }
+        if (n === 3) {
+          return sendJson(res, 200, { message: "/api/artists/country" });
+        }
+        return sendJson(res, 404, { message: "API Route Not Found" });
       }
       if (resource === "galleries") {
-        return sendJson(res, 200, { message: "gallaries" });
+        if (n === 2) {
+          return sendJson(res, 200, { message: "/api/galleries" });
+        }
+        if (n === 3) {
+          return sendJson(res, 200, { message: "/api/galleries/country" });
+        }
+        return sendJson(res, 404, { message: "API Route Not Found" });
       }
       if (pathname === "/api") {
         // Some of the API's I have worked on returned documentation when the base route was sent, I think that would be cool here
