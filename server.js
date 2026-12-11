@@ -2,12 +2,21 @@ const http = require("http");
 
 const port = 8080;
 
-const server = http.createServer((request, response) => {
-  console.log("request from " + request.url);
-  response.writeHead(200, { "Content-Type": "text/plain" });
-  response.write("Hello to our first node.js application\n");
-  response.end();
+function sendJson(res, status, data) {
+  res.writeHead(status, { "Content-Type": "application/json" });
+  res.end(JSON.stringify(data));
+}
+
+const server = http.createServer((req, res) => {
+  console.log(`API From ${req.url}`);
+
+  if (req.url.startsWith("/api")) {
+    return sendJson(res, 200, { message: "API Route" });
+  }
+
+  sendJson(res, 404, { message: "API Route Not Found" });
 });
 
-console.log("Server running at port=" + port);
-server.listen(port);
+server.listen(port, () => {
+  console.log("Server running at port=" + port);
+});
