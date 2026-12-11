@@ -195,9 +195,8 @@ const server = http.createServer((req, res) => {
       }
 
       if (n === 1) {
-        // Some of the API's I have worked on returned documentation when the base route was sent, I think that would be cool here
         return sendJson(res, 200, {
-          message: "Base API (documentation later)",
+          message: "Missing arguments, check documentation",
         });
       }
     }
