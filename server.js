@@ -18,6 +18,21 @@ const server = http.createServer((req, res) => {
 
     if (base === "api") {
       if (resource === "paintings") {
+        if (a === "gallery" && n === 4) {
+          return sendJson(res, 200, { message: "/api/painting/gallery/id" });
+        }
+        if (a === "artist" && n === 4) {
+          return sendJson(res, 200, { message: "/api/painting/artist/id" });
+        }
+        if (a === "year" && n === 5) {
+          return sendJson(res, 200, { message: "/api/painting/year/min/max" });
+        }
+        if (a === "title" && n === 4) {
+          return sendJson(res, 200, { message: "/api/painting/title/text" });
+        }
+        if (n === 3) {
+          return sendJson(res, 200, { message: "/api/painting/id" });
+        }
         return sendJson(res, 200, { message: "Paintings" });
       }
       if (resource === "painting") {
