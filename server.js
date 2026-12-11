@@ -11,6 +11,9 @@ const server = http.createServer((req, res) => {
   console.log(`API From ${req.url}`);
 
   if (req.url.startsWith("/api")) {
+    if (req.url.startsWith("/sub", 4)) {
+      return sendJson(res, 200, { message: "API SubRoute" });
+    }
     return sendJson(res, 200, { message: "API Route" });
   }
 
