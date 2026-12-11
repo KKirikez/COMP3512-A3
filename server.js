@@ -39,7 +39,11 @@ const server = http.createServer((req, res) => {
             const galleryPaintings = paintings.filter(
               (painting) => painting.gallery.galleryID === Number(parts[3]),
             );
-            return sendJson(res, 200, galleryPaintings);
+            if (galleryPaintings.length > 0) {
+              return sendJson(res, 200, galleryPaintings);
+            } else {
+              return sendJson(res, 400, { message: "No matching paintings" });
+            }
           }
         }
         if (argument === "artist") {
@@ -47,7 +51,16 @@ const server = http.createServer((req, res) => {
             return sendJson(res, 400, { message: "Missing artist id" });
           }
           if (n === 4) {
-            return sendJson(res, 200, { message: "/api/painting/artist/id" });
+            // /api/painting/artist/id
+            // Send painting from gallery ID
+            const artistPaintings = paintings.filter(
+              (painting) => painting.artist.artistID === Number(parts[3]),
+            );
+            if (artistPaintings.length > 0) {
+              return sendJson(res, 200, artistPaintings);
+            } else {
+              return sendJson(res, 400, { message: "No matching paintings" });
+            }
           }
         }
         if (argument === "year") {
