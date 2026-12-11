@@ -124,6 +124,8 @@ const server = http.createServer((req, res) => {
 
       if (resource === "paintings") {
         if (n === 2) {
+          // /api/paintings
+          //   Returns all paintings
           return sendJson(res, 200, { message: paintings });
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
@@ -131,6 +133,8 @@ const server = http.createServer((req, res) => {
 
       if (resource === "artists") {
         if (n === 2) {
+          // /api/artists
+          //   Returns all artists
           return sendJson(res, 200, { message: artists });
         }
         if (argument === "year") {
