@@ -33,7 +33,7 @@ const server = http.createServer((req, res) => {
         if (n === 3) {
           return sendJson(res, 200, { message: "/api/painting/id" });
         }
-        return sendJson(res, 200, { message: "Paintings" });
+        return sendJson(res, 404, { message: "API Route Not Found" });
       }
       if (resource === "painting") {
         return sendJson(res, 200, { message: "Painting" });
