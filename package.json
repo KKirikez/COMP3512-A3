@@ -15,5 +15,8 @@
   "bugs": {
     "url": "https://github.com/KKirikez/COMP3512-A3/issues"
   },
-  "homepage": "https://github.com/KKirikez/COMP3512-A3#readme"
+  "homepage": "https://github.com/KKirikez/COMP3512-A3#readme",
+  "dependencies": {
+    "http": "^0.0.1-security"
+  }
 }
