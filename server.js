@@ -10,30 +10,13 @@ function sendJson(res, status, data) {
 const server = http.createServer((req, res) => {
   console.log(`API From ${req.url}`);
 
-  const { pathname } = new URL(req.url, "http://localhost");
-  const [base, resource, id] = pathname.split("/").filter(Boolean);
+  const pathname = req.url.split("?")[0];
+  const parts = pathname.split("/").filter(Boolean);
+  const [base, resource, argument] = parts;
+  const n = parts.length;
+  sendJson(res, 200, { message: `${base}, ${resource}, ${argument}, ${n}` });
 
-  if (base !== "api") {
-    return sendJson(res, 404, { message: "Not Found" });
-  }
-
-  if (!resource) {
-    return sendJson(res, 200, { message: "API Route" });
-  }
-
-  if (resource === "paintings") {
-    return sendJson(res, 200, { message: "paintings" });
-  }
-
-  if (resource === "painting" && id) {
-    return sendJson(res, 200, { message: `painting ${id}` });
-  }
-
-  if (resource === "gallery" && id) {
-    return sendJson(res, 200, { message: `gallery ${id}` });
-  }
-
-  sendJson(res, 404, { message: "API Route Not Found" });
+  //   sendJson(res, 404, { message: "API Route Not Found" });
 });
 
 server.listen(port, () => {
