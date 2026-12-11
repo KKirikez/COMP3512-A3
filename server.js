@@ -69,7 +69,14 @@ const server = http.createServer((req, res) => {
           }
         }
         if (n === 3) {
-          return sendJson(res, 200, { message: "/api/painting/id" });
+          // Send painting with ID
+          const painting = paintings.find(
+            (painting) => painting.paintingID === Number(argument),
+          );
+          if (!painting) {
+            return sendJson(res, 404, { message: "Painting not found" });
+          }
+          return sendJson(res, 200, painting);
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
