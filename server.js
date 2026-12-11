@@ -85,10 +85,6 @@ const server = http.createServer((req, res) => {
             } else {
               return sendJson(res, 400, { message: "No matching paintings" });
             }
-
-            return sendJson(res, 200, {
-              message: "/api/painting/year/min/max",
-            });
           }
         }
         if (argument === "title") {
