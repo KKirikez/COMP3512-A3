@@ -52,7 +52,7 @@ const server = http.createServer((req, res) => {
           }
           if (n === 4) {
             // /api/painting/artist/id
-            // Send painting from gallery ID
+            // Send paintings by artist ID
             const artistPaintings = paintings.filter(
               (painting) => painting.artist.artistID === Number(parts[3]),
             );
