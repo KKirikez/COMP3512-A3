@@ -14,7 +14,7 @@ Created by Konstantin Kirikeza
 
 - Self hosted linux server
 - Dockerized container
-- NGINX reverse proxy
+- Cloudflare tunnel for domain
 
 ## API Endpoints
 
