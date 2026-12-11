@@ -2,7 +2,7 @@ const http = require("http");
 
 const artists = require("./data/artists.json");
 const galleries = require("./data/galleries.json");
-const paintings = require("./data/paintings.json");
+const paintings = require("./data/paintings-nested.json");
 
 console.log(artists);
 console.log(galleries);
