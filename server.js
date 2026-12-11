@@ -184,16 +184,16 @@ const server = http.createServer((req, res) => {
           return sendJson(res, 200, { message: galleries });
         }
         if (n === 3) {
-          // /api/artists/country
-          // Returns all artists for a country
+          // /api/galleries/country
+          // Returns all galleries for a country
           const text = decodeURIComponent(argument).toLowerCase();
-          const artistCountries = artists.filter(
-            (artist) => artist.Nationality?.toLowerCase() === text,
+          const galleryCountries = galleries.filter(
+            (gallery) => gallery.GalleryCountry?.toLowerCase() === text,
           );
-          if (artistCountries.length === 0) {
+          if (galleryCountries.length === 0) {
             return sendJson(res, 404, { message: "No artists found" });
           }
-          return sendJson(res, 200, artistCountries);
+          return sendJson(res, 200, galleryCountries);
         }
         return sendJson(res, 404, { message: "API Route Not Found" });
       }
