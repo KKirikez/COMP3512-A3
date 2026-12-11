@@ -1,5 +1,9 @@
 const http = require("http");
 
+import artists from "./data/artists.jsom" with { type: "json" };
+import galleries from "./data/galleries.jsom" with { type: "json" };
+import paintings from "./data/paintings.jsom" with { type: "json" };
+
 const port = 8080;
 
 function sendJson(res, status, data) {
