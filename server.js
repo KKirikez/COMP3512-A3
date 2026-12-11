@@ -42,7 +42,7 @@ const server = http.createServer((req, res) => {
             if (galleryPaintings.length > 0) {
               return sendJson(res, 200, galleryPaintings);
             } else {
-              return sendJson(res, 400, { message: "No matching paintings" });
+              return sendJson(res, 404, { message: "No matching paintings" });
             }
           }
         }
@@ -59,7 +59,7 @@ const server = http.createServer((req, res) => {
             if (artistPaintings.length > 0) {
               return sendJson(res, 200, artistPaintings);
             } else {
-              return sendJson(res, 400, { message: "No matching paintings" });
+              return sendJson(res, 404, { message: "No matching paintings" });
             }
           }
         }
@@ -83,7 +83,7 @@ const server = http.createServer((req, res) => {
             if (yearOfWorkPaintings.length > 0) {
               return sendJson(res, 200, yearOfWorkPaintings);
             } else {
-              return sendJson(res, 400, { message: "No matching paintings" });
+              return sendJson(res, 404, { message: "No matching paintings" });
             }
           }
         }
