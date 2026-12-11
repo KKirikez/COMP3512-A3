@@ -1,8 +1,12 @@
 const http = require("http");
 
-import artists from "./data/artists.json" with { type: "json" };
-import galleries from "./data/galleries.json" with { type: "json" };
-import paintings from "./data/paintings.json" with { type: "json" };
+const artists = require("./data/artists.json");
+const galleries = require("./data/galleries.json");
+const paintings = require("./data/paintings.json");
+
+console.log(artists);
+console.log(galleries);
+console.log(paintings);
 
 const port = 8080;
 
