@@ -191,7 +191,7 @@ const server = http.createServer((req, res) => {
             (gallery) => gallery.GalleryCountry?.toLowerCase() === text,
           );
           if (galleryCountries.length === 0) {
-            return sendJson(res, 404, { message: "No artists found" });
+            return sendJson(res, 404, { message: "No galleries found" });
           }
           return sendJson(res, 200, galleryCountries);
         }
