@@ -139,18 +139,22 @@ const server = http.createServer((req, res) => {
               message: "Missing min, max and/or country",
             });
           }
-          if (isNaN(parts[3]) || isNaN(parts[4])) {
+          // Accept /year/min/max/country (spec table) and /year/country/min/max (spec test links)
+          const [min, max, rawCountry] = isNaN(parts[3])
+            ? [parts[4], parts[5], parts[3]]
+            : [parts[3], parts[4], parts[5]];
+          if (isNaN(min) || isNaN(max)) {
             return sendJson(res, 400, { message: "Years must be numbers" });
           }
           if (n === 6) {
-            // /api/artists/year/min/max/country
+            // /api/artists/year/min/max/country or /api/artists/year/country/min/max
             // Returns artists from a country whose years are between min and max
-            const country = decodeURIComponent(parts[5]).toLowerCase();
+            const country = decodeURIComponent(rawCountry).toLowerCase();
             const artistYears = artists.filter(
               (artist) =>
                 artist.Nationality?.toLowerCase() === country &&
-                Number(artist.YearOfBirth) >= Number(parts[3]) &&
-                Number(artist.YearOfDeath) <= Number(parts[4]),
+                Number(artist.YearOfBirth) >= Number(min) &&
+                Number(artist.YearOfDeath) <= Number(max),
             );
             if (artistYears.length === 0) {
               return sendJson(res, 404, { message: "No artists found" });
