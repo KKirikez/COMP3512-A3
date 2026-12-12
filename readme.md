@@ -29,10 +29,36 @@ Created by Konstantin Kirikeza
 | `/api/artists`                         | Returns all artists                                                                         | `/api/artists`                            |
 | `/api/artists/:country`                | Returns all artists from the given country (case insensitive)                               | `/api/artists/netherlands`                |
 | `/api/artists/year/:min/:max/:country` | Returns all artists from the given country who lived between min and max (case insensitive) | `/api/artists/year/1800/1950/netherlands` |
+| `/api/artists/year/:country/:min/:max` | Same as above with the country first (the order used in the assignment test links)          | `/api/artists/year/France/1800/1900`      |
 | `/api/galleries`                       | Returns all galleries                                                                       | `/api/galleries`                          |
-| `/api/galleries/:country`              | Returns all galleries in the given country (case insensitive)                               | `/api/galleries/canada`                   |
+| `/api/galleries/:country`              | Returns all galleries in the given country (case insensitive)                               | `/api/galleries/france`                   |
 
 ## Test Links
+
+### Assignment Test Links
+
+- [/api/paintings](https://a3.kkirikez.ca/api/paintings)
+- [/api/painting/433](https://a3.kkirikez.ca/api/painting/433)
+- [/api/painting/sdfds](https://a3.kkirikez.ca/api/painting/sdfds)
+- [/api/painting/43374534856](https://a3.kkirikez.ca/api/painting/43374534856)
+- [/api/painting/gallery/7](https://a3.kkirikez.ca/api/painting/gallery/7)
+- [/api/painting/gallery/43374534856](https://a3.kkirikez.ca/api/painting/gallery/43374534856)
+- [/api/painting/artist/106](https://a3.kkirikez.ca/api/painting/artist/106)
+- [/api/painting/artist/43374534856](https://a3.kkirikez.ca/api/painting/artist/43374534856)
+- [/api/painting/year/1850/1900](https://a3.kkirikez.ca/api/painting/year/1850/1900)
+- [/api/painting/year/1900/1850](https://a3.kkirikez.ca/api/painting/year/1900/1850)
+- [/api/painting/year/2200/2400](https://a3.kkirikez.ca/api/painting/year/2200/2400)
+- [/api/painting/title/self](https://a3.kkirikez.ca/api/painting/title/self)
+- [/api/painting/title/dfjkghdfkgh](https://a3.kkirikez.ca/api/painting/title/dfjkghdfkgh)
+- [/api/artists](https://a3.kkirikez.ca/api/artists)
+- [/api/artists/Netherlands](https://a3.kkirikez.ca/api/artists/Netherlands)
+- [/api/artists/sdfjjsdf](https://a3.kkirikez.ca/api/artists/sdfjjsdf)
+- [/api/artists/year/France/1800/1900](https://a3.kkirikez.ca/api/artists/year/France/1800/1900)
+- [/api/artists/year/dsfdskj/1800/1900](https://a3.kkirikez.ca/api/artists/year/dsfdskj/1800/1900)
+- [/api/artists/year/France/1900/1700](https://a3.kkirikez.ca/api/artists/year/France/1900/1700)
+- [/api/galleries](https://a3.kkirikez.ca/api/galleries)
+- [/api/galleries/france](https://a3.kkirikez.ca/api/galleries/france)
+- [/api/galleries/kcvhvxchbkcj](https://a3.kkirikez.ca/api/galleries/kcvhvxchbkcj)
 
 ### Paintings
 
